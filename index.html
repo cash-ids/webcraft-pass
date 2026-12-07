@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digital ID</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background: #e2e8f0; color: #0f172a; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+.phone { width: 100%; max-width: 380px; background: #fff; border-radius: 32px; border: 6px solid #1e293b; box-shadow: 0 20px 40px rgba(0,0,0,0.15); overflow: hidden; }
+.header { background: #1e3a8a; color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+.header h1 { font-size: 1rem; }
+.pill { background: rgba(255,255,255,0.2); font-size: 0.65rem; padding: 3px 8px; border-radius: 99px; text-transform: uppercase; }
+.bar { background: #eff6ff; padding: 10px 20px; display: flex; justify-content: space-between; font-size: 0.75rem; color: #1e3a8a; font-weight: 600; border-bottom: 1px solid #dbeafe; }
+.dot { display: inline-block; width: 8px; height: 8px; background: #10b981; border-radius: 50%; margin-right: 6px; }
+.scene { padding: 20px; perspective: 1000px; }
+.card { width: 100%; height: 400px; position: relative; transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer; }
+.card.flipped { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 20px; background: #fff; border: 1px solid #cbd5e1; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.back { transform: rotateY(180deg); background: #f8fafc; }
+.holo { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(56,189,248,0.25), rgba(168,85,247,0.15) 40%, transparent 70%); }
+.banner { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; }
+.logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #1e3a8a, #0284c7); color: #fff; display: grid; place-items: center; font-weight: bold; }
+.profile { display: flex; gap: 14px; align-items: center; margin: 14px 0; }
+.photo { width: 76px; height: 90px; border-radius: 12px; background: #f1f5f9; border: 1px dashed #94a3b8; display: grid; place-items: center; font-size: 0.7rem; color: #64748b; text-align: center; }
+.label { font-size: 0.65rem; text-transform: uppercase; color: #64748b; }
+.val { font-size: 0.95rem; font-weight: 600; margin-top: 2px; }
+.blur { filter: blur(5px); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.qr-wrap { background: #fff; padding: 16px; border-radius: 16px; border: 1px solid #e2e8f0; text-align: center; margin: auto 0; }
+.prog { width: 100%; height: 4px; background: #e2e8f0; border-radius: 2px; margin-top: 10px; overflow: hidden; }
+.fill { height: 100%; background: #0284c7; width: 100%; transition: width 1s linear; }
+.btns { padding: 0 20px 14px; display: flex; gap: 8px; }
+button { flex: 1; padding: 10px 6px; border-radius: 12px; border: 1px solid #cbd5e1; background: #fff; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+button.main { background: #1e3a8a; color: #fff; border: none; }
+.drawer { display: none; margin: 0 20px 16px; padding: 12px; background: #0f172a; color: #38bdf8; border-radius: 12px; font-family: monospace; font-size: 0.7rem; white-space: pre-wrap; word-break: break-all; }
+.drawer.open { display: block; }
+.foot { text-align: center; font-size: 0.7rem; color: #64748b; padding-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="header"><h1>Campus ID</h1><span class="pill">NSW Extension trade uni</span></div>
+<div class="bar"><span><span class="dot"></span>VERIFIED PASS</span><span id="clock"></span></div>
+<div class="scene">
+<div class="card" id="card" onclick="this.classList.toggle('flipped')">
+<div class="face">
+<div class="holo" id="holo"></div>
+<div>
+<div class="banner">
+<div class="logo">E.T.U</div>
+<div><div style="font-weight:700;font-size:0.95rem">Digital Campus id</div><div style="font-size:0.72rem;color:#64748b">Digital Credential</div></div>
+</div>
+<div class="profile">
+<div class="photo"><img src="photo.png" alt="Profile" style="width:100%; height:100%; object-fit:cover; border-radius:12px;"></div>
+
+<div>
+<div style="margin-bottom:10px"><div class="label">Full Name</div><div class="val">Cash Col Austin</div></div>
+<div><div class="label">Campus ID N.O</div><div class="val sec">STU-904821</div></div>
+</div>
+</div>
+<div class="grid">
+<div><div class="label">Date of Birth</div><div class="val sec">13 Aug 2008</div></div>
+<div><div class="label">Valid Until</div><div class="val">13 Aug 2029</div></div>
+</div>
+<div><div class="label">Program</div><div class="val">.Ce. Carpentry Excellence</div></div>
+</div>
+<div class="label" style="text-align:center">Tap to flip</div>
+</div>
+<div class="face back">
+  <div class="qr-wrap">
+    <div id="qr" style="display:flex; justify-content:center;"></div>
+    <div class="prog"><div class="fill" id="fill"></div></div>
+    <div id="ttext" style="font-size:0.7rem;color:#64748b;margin-top:6px">Refreshes in 30s</div>
+  </div>
+  <div class="label" style="text-align:center">Tap card to return to front</div>
+</div>
+</div>
+</div>
+<div class="btns">
+  <button id="pbtn" onclick="mask()">Hide Details</button>
+  <button onclick="document.getElementById('drawer').classList.toggle('open')">Inspect Token</button>
+  <button class="main" onclick="document.getElementById('card').classList.toggle('flipped')">Flip Card</button>
+</div>
+<div class="drawer" id="drawer"></div>
+<div class="foot">Official Campus ID</div>
+</div>
+<script>
+  setInterval(function() { document.getElementById('clock').textContent = new Date().toLocaleTimeString('en-AU'); }, 1000);
+  document.getElementById('clock').textContent = new Date().toLocaleTimeString('en-AU');
+  var card = document.getElementById('card'), holo = document.getElementById('holo');
+  card.addEventListener('mousemove', function(e) {
+    var r = card.getBoundingClientRect();
+    holo.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100) + '%');
+    holo.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+  var hidden = false;
+  function mask() {
+    hidden = !hidden;
+    document.querySelectorAll('.sec').forEach(function(el) { el.classList.toggle('blur', hidden); });
+    document.getElementById('pbtn').textContent = hidden ? 'Show Details' : 'Hide Details';
+  }
+    function drawToken() {
+    var myWebsite = "https://netlify.app";
+    var nonce = Math.random().toString(36).substring(2, 10).toUpperCase();
+    var payload = { url: myWebsite, exp: Math.floor(Date.now()/1000) + 30, nonce: nonce };
+    document.getElementById('drawer').textContent = "PAYLOAD:\n" + JSON.stringify(payload, null, 2);
+    var encodedUrl = encodeURIComponent(myWebsite);
+   document.getElementById('qr').innerHTML = '<img src="qr.png" width="140" height="140" alt="QR Code">';
+    sec = 30;
+  }
+
+  drawToken();
+  setInterval(function() {
+    sec--;
+    if (sec <= 0) drawToken();
+    document.getElementById('ttext').textContent = 'Refreshes in ' + sec + 's';
+    document.getElementById('fill').style.width = (sec / 30 * 100) + '%';
+  }, 1000);
+</script>
+</body>
+</html>
